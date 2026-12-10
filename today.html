@@ -10,6 +10,13 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@300;400;500;600&display=swap">
 <link rel="stylesheet" href="guide.css?v=20261016i">
+<style>
+#location{scroll-margin-top:96px;}
+.to-loc{display:block;margin-top:14px;text-align:center;font-size:13.5px;font-weight:600;color:var(--ink-soft);}
+.copy-btn{width:100%;border:1px solid var(--line);font-family:var(--f-sans);cursor:pointer;text-align:left;}
+.copy-msg{min-height:1.7em;margin:6px 2px 0;font-size:12.5px;color:var(--ink-soft);}
+.addr-card .warn-badge{margin-top:4px;}
+</style>
 </head>
 <body>
 
@@ -32,6 +39,7 @@
       <a class="btn" id="checkinBtn" href="https://hotelaroundsokcho.github.io/hotel-checkin/" data-base="https://hotelaroundsokcho.github.io/hotel-checkin/" target="_blank" rel="noopener"><span><span data-ko="">모바일 체크인 하기</span><span data-en="">Start mobile check-in</span><span data-zh="">开始手机入住</span></span><span aria-hidden="true">→</span></a>
       <p class="note"><span data-ko="">모바일 체크인은 체크인 당일부터 가능합니다.</span><span data-en="">Mobile check-in is available from your check-in day.</span><span data-zh="">手机入住自入住当天起开放。</span></p>
     </section>
+    <a class="to-loc" href="#location"><span data-ko="">오시는 길 · 주소 보기 ↓</span><span data-en="">Directions &amp; address ↓</span><span data-zh="">查看地址与路线 ↓</span></a>
   </div>
 </header>
 
@@ -64,6 +72,23 @@
       <div class="tc"><span class="tc-label"><span data-ko="">체크인</span><span data-en="">Check-in</span><span data-zh="">入住</span></span><div class="tc-time">16:00</div><div class="tc-note"><span data-ko="">오후 4시 이후</span><span data-en="">From 4:00 PM</span><span data-zh="">下午4点起</span></div></div>
       <div class="tc"><span class="tc-label"><span data-ko="">체크아웃</span><span data-en="">Check-out</span><span data-zh="">退房</span></span><div class="tc-time">11:00</div><div class="tc-note"><span data-ko="">오전 11시까지, 문자 링크로 모바일 진행</span><span data-en="">By 11:00 AM, via the text link</span><span data-zh="">上午11点前，通过短信链接办理</span></div></div>
     </div>
+  </section>
+
+  <section class="sec" id="location" aria-labelledby="loc-t">
+    <div class="mono sec-label">Location</div>
+    <h2 class="sec-title kw" id="loc-t"><span data-ko="">오시는 길</span><span data-en="">Getting here</span><span data-zh="">交通指引</span></h2>
+    <div class="addr-card">
+      <div class="addr-ko kw">강원특별자치도<br>속초시 동해대로 4027</div>
+      <div class="addr-en">4027 Donghae-daero, Sokcho-si, Gangwon State, Korea</div>
+      <div class="warn-badge">
+        <div class="wb-body kw"><span data-ko="">도착하면 <strong>마리비스타빌딩(마리비스타호텔)</strong>이 보입니다. 같은 건물이니 그대로 들어오세요.</span><span data-en="">You will arrive at the <strong>Marivista Building (Marivista Hotel)</strong>. We are in the same building.</span><span data-zh="">到达后您会看到<strong>玛丽维斯塔大厦（玛丽维斯塔酒店）</strong>，我们就在同一栋楼内。</span></div>
+      </div>
+    </div>
+    <a class="btn-line" href="https://map.naver.com/p/search/%ED%98%B8%ED%85%94%EC%96%B4%EB%9D%BC%EC%9A%B4%EB%93%9C%20%EC%86%8D%EC%B4%88" target="_blank" rel="noopener"><span><span data-ko="">네이버지도로 보기</span><span data-en="">Open in Naver Map</span><span data-zh="">用 Naver 地图打开</span></span><span aria-hidden="true">↗</span></a>
+    <a class="btn-line" href="https://map.kakao.com/link/map/794031883" target="_blank" rel="noopener"><span><span data-ko="">카카오맵으로 보기</span><span data-en="">Open in KakaoMap</span><span data-zh="">用 Kakao 地图打开</span></span><span aria-hidden="true">↗</span></a>
+    <a class="btn-line" href="https://www.google.com/maps/search/?api=1&amp;query=Hotelaround%20Sokcho&amp;query_place_id=ChIJk38fjHa72F8R7XbpgdAzvyM" target="_blank" rel="noopener"><span><span data-ko="">구글지도로 보기</span><span data-en="">Open in Google Maps</span><span data-zh="">用 Google 地图打开</span></span><span aria-hidden="true">↗</span></a>
+    <button type="button" class="btn-line copy-btn" id="copyAddr" data-addr="강원특별자치도 속초시 동해대로 4027"><span><span data-ko="">주소 복사하기</span><span data-en="">Copy address (Korean)</span><span data-zh="">复制韩文地址</span></span><span aria-hidden="true">⧉</span></button>
+    <p class="copy-msg" id="copyMsg" role="status" aria-live="polite"></p>
   </section>
 
   <section class="sec" aria-label="parking">
@@ -175,5 +200,28 @@
 <script>/* 체크인 버튼 주소 자동 전환: DEV(hotel-guide-dev)·로컬 미리보기는 checkin-dev, 그 외(PROD)는 기존 체크인 주소 */
 (function(){var d=false;try{d=/hotel-guide-dev/i.test(location.pathname)||location.hostname==="localhost"||location.hostname==="127.0.0.1"||location.protocol==="file:";}catch(e){}if(!d)return;var a=document.getElementById("checkinBtn");if(!a)return;var u="https://hotelaroundsokcho.github.io/hotel-checkin/checkin-dev.html";a.setAttribute("data-base",u);a.setAttribute("href",u);})();</script>
 <script src="guide.js"></script>
+<script>
+/* 주소 복사: 클립보드 API가 막힌 인앱 브라우저는 구식 방식으로, 그것도 실패하면 직접 복사 안내 */
+(function(){
+  var btn=document.getElementById('copyAddr'), msg=document.getElementById('copyMsg');
+  if(!btn||!msg) return;
+  var OK={ko:'주소를 복사했습니다. 내비게이션에 붙여넣으세요.',en:'Address copied. Paste it into your navigation app.',zh:'地址已复制，请粘贴到导航应用中。'};
+  var NG={ko:'위 주소를 길게 눌러 복사해 주세요.',en:'Press and hold the address above to copy it.',zh:'请长按上方地址进行复制。'};
+  function say(ok){ var l=document.documentElement.lang; msg.textContent=(ok?OK:NG)[l]||(ok?OK:NG).ko; }
+  function legacy(v){
+    var a=document.createElement('textarea'), ok=false;
+    a.value=v; a.setAttribute('readonly',''); a.style.position='fixed'; a.style.opacity='0';
+    document.body.appendChild(a); a.select();
+    try{ ok=document.execCommand('copy'); }catch(e){}
+    document.body.removeChild(a); say(ok);
+  }
+  btn.addEventListener('click',function(){
+    var v=btn.getAttribute('data-addr');
+    if(navigator.clipboard&&navigator.clipboard.writeText){ navigator.clipboard.writeText(v).then(function(){say(true);},function(){legacy(v);}); }
+    else legacy(v);
+  });
+  document.querySelectorAll('.lpill').forEach(function(b){ b.addEventListener('click',function(){ msg.textContent=''; }); });
+})();
+</script>
 </body>
 </html>
