@@ -11,6 +11,10 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@300;400;500;600&display=swap">
 <link rel="stylesheet" href="guide.css?v=20261016i">
 <link rel="stylesheet" href="welcome.css?v=20261016g">
+<style>
+.copy-btn{width:100%;border:1px solid var(--line);font-family:var(--f-sans);cursor:pointer;text-align:left;}
+.copy-msg{min-height:1.7em;margin:6px 2px 0;font-size:12.5px;color:var(--ink-soft);}
+</style>
 </head>
 <body>
 
@@ -110,6 +114,11 @@
         <span data-zh="">请在导航软件中搜索 <strong>"HotelAround Sokcho"</strong> 即可准确找到我们。到达时将被引导至<strong>玛丽维斯塔大厦（酒店）</strong>。地下停车场入口设有<strong>指示牌</strong>，可直接驶入。</span>
       </div>
     </div>
+    <a class="btn-line" href="https://map.naver.com/p/search/%ED%98%B8%ED%85%94%EC%96%B4%EB%9D%BC%EC%9A%B4%EB%93%9C%20%EC%86%8D%EC%B4%88" target="_blank" rel="noopener"><span><span data-ko="">네이버지도로 보기</span><span data-en="">Open in Naver Map</span><span data-zh="">用 Naver 地图打开</span></span><span aria-hidden="true">↗</span></a>
+    <a class="btn-line" href="https://map.kakao.com/link/map/794031883" target="_blank" rel="noopener"><span><span data-ko="">카카오맵으로 보기</span><span data-en="">Open in KakaoMap</span><span data-zh="">用 Kakao 地图打开</span></span><span aria-hidden="true">↗</span></a>
+    <a class="btn-line" href="https://www.google.com/maps/search/?api=1&amp;query=Hotelaround%20Sokcho&amp;query_place_id=ChIJk38fjHa72F8R7XbpgdAzvyM" target="_blank" rel="noopener"><span><span data-ko="">구글지도로 보기</span><span data-en="">Open in Google Maps</span><span data-zh="">用 Google 地图打开</span></span><span aria-hidden="true">↗</span></a>
+    <button type="button" class="btn-line copy-btn" id="copyAddr" data-addr="강원특별자치도 속초시 동해대로 4027"><span><span data-ko="">주소 복사하기</span><span data-en="">Copy address (Korean)</span><span data-zh="">复制韩文地址</span></span><span aria-hidden="true">⧉</span></button>
+    <p class="copy-msg" id="copyMsg" role="status" aria-live="polite"></p>
   </section>
 
   <section class="sec rv" aria-labelledby="map-t">
@@ -153,6 +162,29 @@
 </div>
 
 <script src="guide.js"></script>
+<script>
+/* 주소 복사: 클립보드 API가 막힌 인앱 브라우저는 구식 방식으로, 그것도 실패하면 직접 복사 안내 */
+(function(){
+  var btn=document.getElementById('copyAddr'), msg=document.getElementById('copyMsg');
+  if(!btn||!msg) return;
+  var OK={ko:'주소를 복사했습니다. 내비게이션에 붙여넣으세요.',en:'Address copied. Paste it into your navigation app.',zh:'地址已复制，请粘贴到导航应用中。'};
+  var NG={ko:'위 주소를 길게 눌러 복사해 주세요.',en:'Press and hold the address above to copy it.',zh:'请长按上方地址进行复制。'};
+  function say(ok){ var l=document.documentElement.lang; msg.textContent=(ok?OK:NG)[l]||(ok?OK:NG).ko; }
+  function legacy(v){
+    var a=document.createElement('textarea'), ok=false;
+    a.value=v; a.setAttribute('readonly',''); a.style.position='fixed'; a.style.opacity='0';
+    document.body.appendChild(a); a.select();
+    try{ ok=document.execCommand('copy'); }catch(e){}
+    document.body.removeChild(a); say(ok);
+  }
+  btn.addEventListener('click',function(){
+    var v=btn.getAttribute('data-addr');
+    if(navigator.clipboard&&navigator.clipboard.writeText){ navigator.clipboard.writeText(v).then(function(){say(true);},function(){legacy(v);}); }
+    else legacy(v);
+  });
+  document.querySelectorAll('.lpill').forEach(function(b){ b.addEventListener('click',function(){ msg.textContent=''; }); });
+})();
+</script>
 <script>
 /* 47칸 입면: 한 칸이 켜진다 / 현재 시간대 표시 / 스크롤 등장 */
 (function(){
